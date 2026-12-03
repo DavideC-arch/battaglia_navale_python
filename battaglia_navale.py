@@ -33,9 +33,23 @@ def crea_griglia(simbolo):
             nuova_riga.append() #Vado  a creare una riga lunga DIM_GRIGLIA fatta del simbolo
         return griglia
 
+def coordinata_valida(riga,colonna):
+    if (riga > DIM_GRIGLIA or colonna > DIM_GRIGLIA or riga < 0 or colonna < 0):
+        return False
+
+def casella_occupata(riga,colonna):
+    if plancia_mare[riga][colonna]== SIMBOLO_NAVE:
+            return False
+
+
 #Disponi le navi
-def disponi_nave():
-    pass
+def disponi_nave(riga, colonna):
+    if not coordinata_valida(riga,colonna) or casella_occupata(riga,colonna):
+        return False
+    else:
+        plancia_mare[riga][colonna]= SIMBOLO_NAVE
+        return True
+    
 
 def stampa_griglia(plancia):
     pass
